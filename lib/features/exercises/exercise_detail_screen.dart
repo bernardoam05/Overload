@@ -13,6 +13,7 @@ import '../../domain/records.dart';
 import '../../domain/stats.dart';
 import '../../widgets/common.dart';
 import '../../widgets/line_chart.dart';
+import '../../widgets/muscle_map.dart';
 import '../settings/training_prefs.dart';
 import '../workout/exercise_card_extras.dart';
 import '../../domain/overload.dart';
@@ -335,9 +336,21 @@ class _AboutTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final mapped =
+        MuscleMap.hasMask(exercise.primaryMuscle) ||
+        exercise.secondaryMuscles.any(MuscleMap.hasMask);
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        if (mapped)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+            child: MuscleMap.exercise(
+              primary: exercise.primaryMuscle,
+              secondary: exercise.secondaryMuscles,
+              color: muscleColor(exercise.primaryMuscle),
+            ),
+          ),
         Card(
           child: Column(
             children: [

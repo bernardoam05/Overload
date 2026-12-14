@@ -8,6 +8,7 @@ import '../../core/format.dart';
 import '../../domain/enums.dart';
 import '../../domain/ranks.dart';
 import '../../widgets/common.dart';
+import '../../widgets/muscle_map.dart';
 import '../../widgets/rank_badge.dart';
 
 class RanksScreen extends ConsumerWidget {
@@ -103,6 +104,10 @@ class RanksScreen extends ConsumerWidget {
             ),
           ],
           const SectionHeader('Grupos musculares'),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: MuscleMap.ranks(ranks.groups),
+          ),
           for (final g in RankGroup.values) ...[
             _GroupCard(standing: ranks.groups[g]!),
             const SizedBox(height: 10),

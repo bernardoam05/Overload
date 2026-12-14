@@ -106,6 +106,9 @@ class RankStanding {
   int get division =>
       isMaxTier ? 2 : math.min(((score - tierIndex) * 3).floor(), 2);
 
+  /// Roman numeral of [division]; `I` for the last tier.
+  String get divisionName => _divisionNames[division];
+
   String get label =>
       isMaxTier ? tier.name : '${tier.name} ${_divisionNames[division]}';
 

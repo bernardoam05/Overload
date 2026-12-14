@@ -5,26 +5,50 @@ import 'package:flutter/material.dart';
 import '../app/theme.dart';
 import '../domain/ranks.dart';
 
-/// Hexagonal emblem for a rank tier, with pips for the division.
+/// Rendered emblem for a rank tier and division (assets/ranks), dimmed when
+/// unranked. Falls back to a painted hexagon if the asset can't load.
 class RankBadge extends StatelessWidget {
   const RankBadge({super.key, required this.standing, this.size = 56});
 
   final RankStanding standing;
   final double size;
 
+  /// Asset path for [standing], e.g. `assets/ranks/ouro_ii.webp`.
+  static String assetFor(RankStanding standing) =>
+      'assets/ranks/${standing.tier.name.toLowerCase()}_'
+      '${standing.divisionName.toLowerCase()}.webp';
+
+  static const _greyscale = ColorFilter.matrix([
+    0.2126, 0.7152, 0.0722, 0, 0, //
+    0.2126, 0.7152, 0.0722, 0, 0, //
+    0.2126, 0.7152, 0.0722, 0, 0, //
+    0, 0, 0, 0.35, 0,
+  ]);
+
   @override
   Widget build(BuildContext context) {
-    return SizedBox.square(
-      dimension: size,
-      child: CustomPaint(
+    final empty = standing.score <= 0;
+    final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 2;
+    Widget image = Image.asset(
+      assetFor(standing),
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      cacheWidth: (size * dpr).round(),
+      filterQuality: FilterQuality.medium,
+      semanticLabel: standing.label,
+      errorBuilder: (_, _, _) => CustomPaint(
+        size: Size.square(size),
         painter: _BadgePainter(
           tier: standing.tier,
           tierIndex: standing.tierIndex,
           pips: standing.isMaxTier ? 0 : standing.division + 1,
-          empty: standing.score <= 0,
+          empty: empty,
         ),
       ),
     );
+    if (empty) image = ColorFiltered(colorFilter: _greyscale, child: image);
+    return SizedBox.square(dimension: size, child: image);
   }
 }
 

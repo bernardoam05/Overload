@@ -1,5 +1,26 @@
 [
   {
+    "version": "1.4.0",
+    "date": "2026-12-14",
+    "title": "Badges de rank e mapa muscular",
+    "sections": [
+      {
+        "type": "new",
+        "items": [
+          "Mapa muscular no ecrã de ranks: o corpo de frente e de costas, com cada grupo pintado na cor do seu tier. Os grupos ainda sem rank ficam a cinzento.",
+          "Músculos trabalhados no detalhe de cada exercício (separador Sobre): o principal em destaque e os secundários num tom mais leve."
+        ]
+      },
+      {
+        "type": "improved",
+        "items": [
+          "Badges de rank novos, em 3D, para os 9 tiers e as 3 divisões, cada tier mais rico do que o anterior.",
+          "Créditos em Definições › Sobre, com a origem do modelo 3D do mapa muscular."
+        ]
+      }
+    ]
+  },
+  {
     "version": "1.3.3",
     "date": "2026-11-11",
     "title": "Forma e dicas no exercício atual",

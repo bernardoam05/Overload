@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/providers.dart';
 import '../../core/format.dart';
@@ -382,6 +383,24 @@ class SettingsScreen extends ConsumerWidget {
               subtitle: const Text('O que mudou em cada versão'),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => context.push('/settings/patch-notes'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.attribution_outlined),
+              title: const Text('Créditos'),
+              subtitle: const Text(
+                'Corpo do mapa muscular: "Male Base Mesh" de alexeykurash98 '
+                '(Sketchfab), CC BY 4.0, modificado para o Overload',
+              ),
+              trailing: const Icon(Icons.open_in_new_rounded),
+              onTap: () => launchUrl(
+                Uri.parse(
+                  'https://sketchfab.com/3d-models/a55c995cadc64b029fadce8072040fb8',
+                ),
+                mode: LaunchMode.externalApplication,
+              ),
             ),
           ),
           const SizedBox(height: 24),
